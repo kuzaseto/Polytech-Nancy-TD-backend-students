@@ -8,6 +8,7 @@ import org.slf4j.LoggerFactory;
 import java.io.IOException;
 import java.io.OutputStream;
 import java.net.InetSocketAddress;
+import java.util.List;
 import java.util.Optional;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -45,6 +46,19 @@ public class Application {
 
             exchange.getResponseHeaders().add("Location", "/tasks/" + createdTask.id());
             sendResponse(exchange, 201, JsonUtils.serialize(createdTask));
+            return;
+        }
+        //endregion
+
+        //region Manage Get /tasks
+        if ("GET".equals(method) && "/tasks".equals(path)) {
+            List<Task> tasks = dao.findAll();
+            if (!tasks.isEmpty()) {
+                sendResponse(exchange, 200, JsonUtils.serialize(tasks));
+            }
+            else {
+                sendResponse(exchange, 204, null);
+            }
             return;
         }
         //endregion
