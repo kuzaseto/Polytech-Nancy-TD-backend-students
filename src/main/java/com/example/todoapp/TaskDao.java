@@ -32,4 +32,5 @@ public class TaskDao {
      */
     public Optional<Task> findById(int id) {return Optional.ofNullable(storage.get(id));}
     public List<Task> findAll() {return new ArrayList<>(storage.values());}
+    public void deleteById(int id) {storage.remove(id);}
 }
