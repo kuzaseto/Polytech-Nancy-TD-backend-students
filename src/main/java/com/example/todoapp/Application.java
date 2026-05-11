@@ -53,6 +53,7 @@ public class Application {
         //region Manage Get /tasks
         if ("GET".equals(method) && "/tasks".equals(path)) {
             List<Task> tasks = dao.findAll();
+
             if (!tasks.isEmpty()) {
                 sendResponse(exchange, 200, JsonUtils.serialize(tasks));
             }
@@ -72,6 +73,20 @@ public class Application {
             if (task.isPresent()) {
                 sendResponse(exchange, 200, JsonUtils.serialize(task.get()));
             } else {
+                sendResponse(exchange, 404, null);
+            }
+            return;
+        }
+        //endregion
+
+        //region Manage DELETE /tasks/{id}
+        if ("DELETE".equals(method) && m.matches()) {
+            int id = Integer.parseInt(m.group(1));
+
+            if (dao.findById(id).isPresent()) {
+                dao.deleteById(id);
+            }
+            else {
                 sendResponse(exchange, 404, null);
             }
             return;
