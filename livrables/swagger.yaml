@@ -37,6 +37,19 @@ paths:
                         application/json:
                             schema:
                                 $ref: '#/components/schemas/Task'
+        get:
+            tags: [ tasks ]
+            summary: Récupérer l'ensemble des tâches
+            operationId: getAllTasks
+            responses:
+                200:
+                    description: Tâches trouvées avec succès
+                    content:
+                        application/json:
+                            schema:
+                                $ref:
+                404:
+                    description: Aucune tâche trouvée
 
     /tasks/{id}:
         parameters:
