@@ -47,7 +47,7 @@ paths:
                     content:
                         application/json:
                             schema:
-                                $ref:
+                                $ref: '#/components/schemas/Tasks'
                 404:
                     description: Aucune tâche trouvée
 
@@ -74,6 +74,26 @@ paths:
                                 $ref: '#/components/schemas/Task'
                 '404':
                     description: Tâche non trouvée
+        delete:
+            tags: [ tasks ]
+            summary: Supprimer une tâche
+            description: Supprimer une tâche par son identifiant
+            operationId: deleteTaskById
+            responses:
+                '204':
+                    description: Tâche supprimée avec succès
+                '404':
+                    description: Tâche non trouvée
+        put:
+            tags: [ tasks ]
+            summary: Remplace une tâche
+            description: Remplace une tâche par son identifiant
+            operationId: putTaskById
+            responses:
+                '204':
+                    description: Tâche remplacée avec succès
+                '404':
+                    description: Tâche non trouvée
 components:
     schemas:
         Task:
@@ -98,3 +118,7 @@ components:
             required:
                 - id
                 - title
+        Tasks:
+            type: array
+            items:
+                $ref: '#/components/schemas/Task'

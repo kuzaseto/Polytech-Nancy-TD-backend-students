@@ -79,12 +79,34 @@ public class Application {
         }
         //endregion
 
+        //region Manage PUT /tasks/{id}
+        if ("PUT".equals(method) && m.matches()) {
+            int id = Integer.parseInt(m.group(1));
+            Optional<Task> task = dao.findById(id);
+
+            if (task.isPresent()) {
+                dao.deleteById(id);
+
+                Task input = JsonUtils.deserialize(new String(exchange.getRequestBody().readAllBytes(), UTF_8), Task.class);
+                Task createdTask = dao.save(input);
+
+                exchange.getResponseHeaders().add("Location", "/tasks/" + createdTask.id());
+                sendResponse(exchange, 204, JsonUtils.serialize(createdTask));
+            }
+            else {
+                sendResponse(exchange, 404, null);
+            }
+        }
+        //endregion
+
         //region Manage DELETE /tasks/{id}
         if ("DELETE".equals(method) && m.matches()) {
             int id = Integer.parseInt(m.group(1));
+            Optional<Task> task = dao.findById(id);
 
-            if (dao.findById(id).isPresent()) {
+            if (task.isPresent()) {
                 dao.deleteById(id);
+                sendResponse(exchange, 204, null);
             }
             else {
                 sendResponse(exchange, 404, null);
